@@ -1,0 +1,162 @@
+/* Background and Container */
+#root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: radial-gradient(circle, #444, #000);
+  margin: 0;
+}
+
+/* The Main Head (Outer Black Part) */
+.mickey-clock {
+  position: relative;
+  width: 300px;
+  height: 260px;
+  background-color: black;
+  border-radius: 50% 50% 45% 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* The Face Mask (Skin colored part with Widow's Peak) */
+.mickey-clock::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  width: 270px;
+  height: 220px;
+  background-color: #ffdbac; 
+  /* This complex border radius creates the classic Mickey heart-face shape */
+  border-radius: 50% 50% 48% 48% / 60% 60% 40% 40%;
+  z-index: 1;
+}
+
+/* The Ears - Improved Positioning */
+.mickey-clock::after {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  background-color: black;
+  border-radius: 50%;
+  top: -80px;
+  /* Adjusted box-shadow to pull ears further apart and slightly down */
+  box-shadow: -130px 40px 0 0 black, 130px 40px 0 0 black;
+  z-index: -1;
+}
+
+/* Features Container */
+.eyes-container, .nose, .time-display, .btn-reset {
+  z-index: 2;
+  position: relative;
+}
+
+/* Eyes - Narrow and Tall */
+.eyes-container {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.eye {
+  width: 40px;
+  height: 85px;
+  background: white;
+  border: 2px solid black;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pupils at the bottom of the eyes */
+.eye::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 28px;
+  background: black;
+  border-radius: 50%;
+}
+
+/* Nose - Small Oval */
+.nose {
+  width: 55px;
+  height: 32px;
+  background: black;
+  border-radius: 50%;
+  margin-top: 5px;
+  box-shadow: inset -5px -5px 10px rgba(255,255,255,0.2);
+}
+
+/* Time Display - Positioned like a mouth */
+.time-display {
+  background: white;
+  border: 4px solid black;
+  padding: 10px 25px;
+  margin-top: 10px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.8rem;
+  font-weight: bold;
+  border-radius: 50px;
+  box-shadow: 0 4px 0 #888;
+}
+
+/* Controls - Positioned Relative to the Head */
+.btn-start, .btn-stop {
+  position: absolute;
+  top: -100px;
+  z-index: 10;
+  border: 3px solid black;
+  padding: 12px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-start {
+  left: -20px;
+  background: #ffcc00; /* Yellow shoe color */
+}
+
+.btn-stop {
+  right: -20px;
+  background: #e60000; /* Red shorts color */
+  color: white;
+}
+
+/* Side Buttons */
+.btn-decrement, .btn-increment {
+  position: absolute;
+  top: 50%;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 3px solid black;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-decrement { left: -70px; background: #ff4d4d; }
+.btn-increment { right: -70px; background: #4dff4d; }
+
+.btn-reset {
+  margin-top: 15px;
+  background: #222;
+  color: #eee;
+  border: 1px solid #444;
+  padding: 5px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.7rem;
+}
